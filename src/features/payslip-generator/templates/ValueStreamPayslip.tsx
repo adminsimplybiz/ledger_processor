@@ -30,6 +30,7 @@ export const ValueStreamPayslip: React.FC<Props> = ({ data }) => {
     { label: "Employee PF", amount: formatNum(data.pfEmployee) },
     { label: "TDS", amount: formatNum(data.tds) },
     { label: "NPS", amount: formatNum(data.nps ?? 0) },
+    { label: "Food Coupon", amount: formatNum(data.foodCoupon ?? 0) },
   ];
 
   // Employer components
@@ -50,11 +51,12 @@ export const ValueStreamPayslip: React.FC<Props> = ({ data }) => {
     <>
       <style>{`
         .payslip-a4 { width: 210mm; min-height: 297mm; background: white; padding: 10mm 15mm; box-sizing: border-box; font-family: Arial, sans-serif !important; color: #000; position: relative; }
-        .header-container { display: flex; justify-content: center; align-items: flex-start; margin-bottom: 5px; position: relative; }
-        .logo-area { position: absolute; left: 0; top: 0; width: 100px; height: 100px; display: flex; align-items: center; justify-content: flex-start; }
+        .header-container { display: flex; align-items: center; margin-bottom: 5px; gap: 8px; }
+        .logo-area { flex: 0 0 200px; width: 200px; height: 110px; display: flex; align-items: center; justify-content: flex-start; }
         .logo-area img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
-        .company-details { text-align: center; width: 100%; }
-        .company-name { font-size: 16px; font-weight: bold; margin: 10px 0 5px 0; text-transform: uppercase; }
+        .header-spacer { flex: 0 0 200px; width: 200px; }
+        .company-details { flex: 1; text-align: center; min-width: 0; }
+        .company-name { font-size: 16px; font-weight: bold; margin: 0 0 5px 0; text-transform: uppercase; }
         .company-address { font-size: 12px; line-height: 1.5; margin: 0; color: #000; white-space: pre-line; }
         .payslip-title { text-align: center; font-weight: bold; font-size: 13px; margin: 10px 0 8px 0; }
         .main-box { border: 2px solid #000; margin-top: 8px; box-sizing: border-box; }
@@ -102,6 +104,7 @@ export const ValueStreamPayslip: React.FC<Props> = ({ data }) => {
               }
             </p>
           </div>
+          <div className="header-spacer" aria-hidden="true" />
         </div>
         
         <div className="payslip-title">Payslip for {data.monthLabel}</div>

@@ -186,6 +186,7 @@ export async function parsePayrollExcel(
     const esi = getNumberIfPresent(row, 'esi');
     const professionalTax = getNumberIfPresent(row, 'professionalTax');
     const nps = getNumberIfPresent(row, 'nps');
+    const foodCoupon = getNumberIfPresent(row, 'foodCoupon');
     const tds = getNumberIfPresent(row, 'tds');
     const totalDeductions = getNumberIfPresent(row, 'totalDeductions');
     const netPay = getNumberIfPresent(row, 'netPay');
@@ -245,6 +246,7 @@ export async function parsePayrollExcel(
       pfEmployee,
       professionalTax,
       nps,
+      foodCoupon,
       tds,
       totalDeductions,
       netPay: netPay ?? computedNetPay,

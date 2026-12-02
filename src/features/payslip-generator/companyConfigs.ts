@@ -100,6 +100,7 @@ export const COMPANIES: CompanyConfig[] = [
       pfEmployee: 'PF Employee',
       professionalTax: 'Professional Tax',
       nps: 'NPS',
+      foodCoupon: 'Food Coupon',
       tds: 'TDS',
       totalDeductions: 'Total deductions',
       netPay: 'Net pay for the Month',

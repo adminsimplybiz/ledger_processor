@@ -46,6 +46,7 @@ export interface PayslipData {
   pfEmployee?: number;
   professionalTax?: number;
   nps?: number;
+  foodCoupon?: number;
   tds?: number;
   totalDeductions?: number;
   netPay?: number;
